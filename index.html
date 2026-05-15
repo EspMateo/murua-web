@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Murúa - Clínica de Fisioterapia y Rehabilitación Deportiva en Montevideo. Agenda tu turno online." />
+  <title>Murúa | Fisioterapia & Rehabilitación Deportiva</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            beige: {
+              100: '#F5EFE8',
+              200: '#EDE3D6',
+              300: '#D5C4B3',
+              400: '#C4AF9A',
+              500: '#B09880',
+            },
+            brand: {
+              dark: '#1F2937',
+              soft: '#374151',
+              light: '#6B7280',
+              bg: '#FAFAFA',
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* Scrollbar sutil */
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FAFAFA; }
+    ::-webkit-scrollbar-thumb { background: #D5C4B3; border-radius: 3px; }
+
+    /* Animación fade-in suave al cargar */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.30s; }
+    .delay-3 { animation-delay: 0.45s; }
+
+    /* Línea divisora de pilares */
+    .pillar-sep {
+      display: inline-block;
+      width: 1px;
+      height: 1rem;
+      background: #D5C4B3;
+      vertical-align: middle;
+      margin: 0 1.5rem;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-bg font-sans text-brand-dark antialiased">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="sticky top-0 z-50 bg-brand-bg/90 backdrop-blur-sm border-b border-beige-200">
+    <nav
+      class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"
+      role="navigation"
+      aria-label="Navegación principal"
+    >
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group" aria-label="Murúa - Ir al inicio">
+        <img
+          src="img/logo.jpeg"
+          alt="Logo Murúa"
+          class="h-10 w-10 rounded-full object-cover shadow-sm"
+        />
+        <span class="text-xl font-bold tracking-widest uppercase text-brand-dark">
+          Murúa
+        </span>
+      </a>
+
+      <!-- Menú desktop -->
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium text-brand-soft" role="list">
+        <li><a href="#espacio"        class="hover:text-brand-dark transition-colors duration-200">El Espacio</a></li>
+        <li><a href="#rehabilitacion" class="hover:text-brand-dark transition-colors duration-200">Rehabilitación</a></li>
+        <li><a href="#casos"          class="hover:text-brand-dark transition-colors duration-200">Casos</a></li>
+        <li><a href="#sedes"          class="hover:text-brand-dark transition-colors duration-200">Sedes</a></li>
+        <li><a href="#agenda"         class="hover:text-brand-dark transition-colors duration-200">Agenda</a></li>
+        <li><a href="#contacto"       class="hover:text-brand-dark transition-colors duration-200">Contacto</a></li>
+      </ul>
+
+      <!-- Hamburger mobile -->
+      <button
+        id="menu-btn"
+        class="md:hidden p-2 rounded-lg hover:bg-beige-100 transition-colors"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+          <rect y="4"  width="22" height="2" rx="1" fill="#1F2937"/>
+          <rect y="10" width="22" height="2" rx="1" fill="#1F2937"/>
+          <rect y="16" width="22" height="2" rx="1" fill="#1F2937"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Menú mobile desplegable -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden border-t border-beige-200 bg-brand-bg"
+      role="menu"
+    >
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium text-brand-soft">
+        <li><a href="#espacio"        class="block py-1 hover:text-brand-dark" role="menuitem">El Espacio</a></li>
+        <li><a href="#rehabilitacion" class="block py-1 hover:text-brand-dark" role="menuitem">Rehabilitación</a></li>
+        <li><a href="#casos"          class="block py-1 hover:text-brand-dark" role="menuitem">Casos</a></li>
+        <li><a href="#sedes"          class="block py-1 hover:text-brand-dark" role="menuitem">Sedes</a></li>
+        <li><a href="#agenda"         class="block py-1 hover:text-brand-dark" role="menuitem">Agenda</a></li>
+        <li><a href="#contacto"       class="block py-1 hover:text-brand-dark" role="menuitem">Contacto</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section
+      id="espacio"
+      class="max-w-6xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center"
+      aria-labelledby="hero-title"
+    >
+      <!-- Columna texto -->
+      <div class="fade-up">
+        <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-beige-400 mb-4">
+          Fisioterapia · Montevideo
+        </span>
+        <h1
+          id="hero-title"
+          class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-brand-dark mb-6"
+        >
+          Conocé<br />nuestro<br />espacio
+        </h1>
+        <p class="text-base md:text-lg text-brand-light leading-relaxed mb-10 max-w-md">
+          Un entorno pensado para tu bienestar, recuperación y rendimiento.
+        </p>
+
+        <!-- Grupo de CTA -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <!-- Botón primario → #agenda -->
+          <a
+            href="#agenda"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-brand-dark text-white text-sm font-semibold tracking-wide hover:bg-brand-soft transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand-dark focus:ring-offset-2"
+            aria-label="Ir al formulario de agenda online"
+          >
+            Agenda Online
+          </a>
+
+          <!-- Botón secundario → WhatsApp -->
+          <a
+            href="https://wa.me/59898354924?text=Hola,%20quiero%20consultar%20para%20agendar%20un%20turno."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border-2 border-beige-300 text-brand-dark text-sm font-semibold tracking-wide hover:bg-beige-100 hover:border-beige-400 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-beige-400 focus:ring-offset-2"
+            aria-label="Contactar por WhatsApp (abre en nueva pestaña)"
+          >
+            <!-- WhatsApp SVG -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="text-green-600">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Columna imagen -->
+      <div class="fade-up delay-2 flex justify-center">
+        <img
+          src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=80&auto=format&fit=crop"
+          alt="Profesional de fisioterapia trabajando con un paciente en un espacio moderno y luminoso"
+          class="w-full max-w-lg rounded-2xl object-cover shadow-lg aspect-[4/3]"
+          loading="eager"
+          width="700"
+          height="525"
+        />
+      </div>
+    </section>
+
+    <!-- ===================== CINTA DE PILARES ===================== -->
+    <div
+      class="bg-beige-100 border-y border-beige-200 py-5 overflow-hidden"
+      aria-label="Pilares de Murúa: Fisioterapia, Rehabilitación y Rendimiento"
+    >
+      <div class="flex items-center justify-center flex-wrap gap-y-2 px-6 text-center">
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-brand-soft">Fisioterapia</span>
+        <span class="pillar-sep" aria-hidden="true"></span>
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-brand-soft">Rehabilitación</span>
+        <span class="pillar-sep" aria-hidden="true"></span>
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-brand-soft">Rendimiento</span>
+      </div>
+    </div>
+
+    <!-- ===================== REHABILITACIÓN POSTQUIRÚRGICA ===================== -->
+    <section
+      id="rehabilitacion"
+      class="max-w-6xl mx-auto px-6 py-16 md:py-24"
+      aria-labelledby="rehab-title"
+    >
+      <div class="mb-12 text-center">
+        <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-beige-400 mb-3">
+          Especialidad
+        </span>
+        <h2 id="rehab-title" class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-4">
+          Rehabilitación postquirúrgica<br />y lesiones articulares
+        </h2>
+        <p class="text-brand-light text-base max-w-md mx-auto leading-relaxed">
+          Fisioterapia orientada a recuperar movilidad, fuerza y función
+        </p>
+      </div>
+
+      <!-- Tres columnas informativas -->
+      <div class="grid md:grid-cols-3 gap-6 mb-8">
+
+        <!-- Lesiones que tratamos -->
+        <article
+          class="bg-beige-100 rounded-2xl p-7 border border-beige-200 hover:border-beige-300 hover:shadow-md transition-all duration-200"
+          aria-label="Lesiones que tratamos"
+        >
+          <div class="w-10 h-10 rounded-full bg-beige-200 flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B09880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-brand-dark mb-4">Lesiones que tratamos</h3>
+          <ul class="space-y-2.5 text-sm text-brand-soft" role="list">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Rehabilitación de LCA
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Prótesis de cadera
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Prótesis de rodilla
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Lesiones meniscales
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Esguinces de rodilla
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Inestabilidad de hombro
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Tendinopatías deportivas
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 shrink-0 w-1.5 h-1.5 rounded-full bg-beige-400" aria-hidden="true"></span>
+              Dolor musculoesquelético
+            </li>
+          </ul>
+          <p class="mt-4 text-xs text-beige-500 italic">y más...</p>
+        </article>
+
+        <!-- Objetivo de la rehabilitación -->
+        <article
+          class="bg-beige-100 rounded-2xl p-7 border border-beige-200 hover:border-beige-300 hover:shadow-md transition-all duration-200"
+          aria-label="Objetivo de la rehabilitación"
+        >
+          <div class="w-10 h-10 rounded-full bg-beige-200 flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B09880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-brand-dark mb-5">Objetivo de la rehabilitación</h3>
+          <ol class="space-y-3.5" role="list">
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">1</span>
+              <span class="text-sm text-brand-soft pt-0.5">Recuperar la movilidad</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">2</span>
+              <span class="text-sm text-brand-soft pt-0.5">Mejorar la fuerza</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">3</span>
+              <span class="text-sm text-brand-soft pt-0.5">Restaurar la estabilidad</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">4</span>
+              <span class="text-sm text-brand-soft pt-0.5">Volver a la actividad diaria o deportiva</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Cómo trabajamos -->
+        <article
+          class="bg-beige-100 rounded-2xl p-7 border border-beige-200 hover:border-beige-300 hover:shadow-md transition-all duration-200"
+          aria-label="Cómo trabajamos"
+        >
+          <div class="w-10 h-10 rounded-full bg-beige-200 flex items-center justify-center mb-5" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B09880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-brand-dark mb-5">¿Cómo trabajamos?</h3>
+          <ol class="space-y-3.5" role="list">
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">1</span>
+              <span class="text-sm text-brand-soft pt-0.5">Evaluación clínica individual</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">2</span>
+              <span class="text-sm text-brand-soft pt-0.5">Ejercicio terapéutico</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">3</span>
+              <span class="text-sm text-brand-soft pt-0.5">Recuperación de fuerza</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-beige-200 text-beige-500 text-xs font-bold flex items-center justify-center">4</span>
+              <span class="text-sm text-brand-soft pt-0.5">Readaptación al movimiento</span>
+            </li>
+          </ol>
+        </article>
+      </div>
+
+      <!-- Atención personalizada: highlight bar -->
+      <div class="bg-brand-dark text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-3">Atención personalizada</h3>
+          <p class="text-gray-300 text-sm leading-relaxed mb-1">
+            Cada tratamiento se adapta a la lesión, al paciente y a sus objetivos.
+          </p>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Seguimiento durante todo el proceso de rehabilitación.
+          </p>
+        </div>
+        <a
+          href="#agenda"
+          class="shrink-0 inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-beige-300 text-brand-dark text-sm font-semibold tracking-wide hover:bg-beige-200 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-beige-300 focus:ring-offset-2 focus:ring-offset-brand-dark"
+          aria-label="Ir al formulario de agenda"
+        >
+          Solicitar turno
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== CASOS DE PACIENTES ===================== -->
+    <section
+      id="casos"
+      class="bg-beige-100 border-y border-beige-200 py-16 md:py-24 px-6"
+      aria-labelledby="casos-title"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 text-center">
+          <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-beige-400 mb-3">
+            Casos reales
+          </span>
+          <h2 id="casos-title" class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-4">
+            Evolución de nuestros pacientes
+          </h2>
+          <p class="text-brand-light text-base max-w-md mx-auto leading-relaxed">
+            Registro real del proceso de recuperación postquirúrgica de rodilla
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+          <!-- Caso 1: Semana 4 - Progresión de marcha -->
+          <article
+            class="bg-white rounded-2xl overflow-hidden border border-beige-200 shadow-sm hover:shadow-md transition-shadow duration-200"
+            aria-label="Caso clínico: semana 4, progresión de marcha"
+          >
+            <div class="relative overflow-hidden" style="aspect-ratio:3/4; max-height:480px;">
+              <img
+                src="img/paciente-marcha.jpeg"
+                alt="Paciente en semana 4 de rehabilitación post-operatoria realizando progresión de marcha con una muleta en el centro de fisioterapia"
+                class="w-full h-full object-cover object-top"
+                loading="lazy"
+                width="480"
+                height="640"
+              />
+              <div class="absolute top-4 left-4">
+                <span class="inline-block px-3 py-1.5 bg-brand-dark/90 text-white text-xs font-bold tracking-widest uppercase rounded-lg backdrop-blur-sm">
+                  Semana 4
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-brand-dark mb-2">Progresión de marcha</h3>
+              <p class="text-sm text-brand-soft leading-relaxed">
+                Se retira una muleta y comenzamos la progresión de marcha, buscando cada vez mayor apoyo y confianza sobre la rodilla operada.
+              </p>
+            </div>
+          </article>
+
+          <!-- Caso 2: Post-operatorio - Cicatriz -->
+          <article
+            class="bg-white rounded-2xl overflow-hidden border border-beige-200 shadow-sm hover:shadow-md transition-shadow duration-200"
+            aria-label="Caso clínico: seguimiento de cicatriz quirúrgica post-operatoria"
+          >
+            <div class="relative overflow-hidden" style="aspect-ratio:3/4; max-height:480px;">
+              <img
+                src="img/paciente-cicatriz.jpeg"
+                alt="Evolución de la cicatriz quirúrgica de rodilla en distintas etapas y ángulos del proceso post-operatorio"
+                class="w-full h-full object-cover object-center"
+                loading="lazy"
+                width="480"
+                height="640"
+              />
+              <div class="absolute top-4 left-4">
+                <span class="inline-block px-3 py-1.5 bg-brand-dark/90 text-white text-xs font-bold tracking-widest uppercase rounded-lg backdrop-blur-sm">
+                  Post-op
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-bold text-brand-dark mb-2">Seguimiento de cicatriz quirúrgica</h3>
+              <p class="text-sm text-brand-soft leading-relaxed">
+                Registro y tratamiento de la cicatriz tras intervención de rodilla. Control del proceso de curación desde los primeros días post-operatorios.
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="mt-8 text-center text-xs text-brand-light">
+          Imágenes compartidas con consentimiento del paciente.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SEDES Y HORARIOS ===================== -->
+    <section
+      id="sedes"
+      class="max-w-6xl mx-auto px-6 py-16 md:py-24"
+      aria-labelledby="sedes-title"
+    >
+      <div class="mb-10 text-center">
+        <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-beige-400 mb-3">
+          Dónde encontrarnos
+        </span>
+        <h2 id="sedes-title" class="text-3xl md:text-4xl font-extrabold text-brand-dark">
+          Nuestras Sedes
+        </h2>
+        <p class="mt-2 text-brand-light text-sm">📍 Montevideo</p>
+      </div>
+
+      <!-- Grid de tarjetas -->
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Tarjeta 1: Lezica -->
+        <article
+          class="bg-beige-100 rounded-2xl p-8 border border-beige-200 hover:border-beige-300 hover:shadow-md transition-all duration-200"
+          aria-label="Sede Barrio Lezica"
+        >
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block text-xs font-bold tracking-widest uppercase text-beige-500 mb-2">
+                Sede Principal
+              </span>
+              <h3 class="text-xl font-bold text-brand-dark leading-tight">
+                Barrio Lezica
+              </h3>
+            </div>
+            <!-- Ícono ubicación -->
+            <div class="shrink-0 w-10 h-10 rounded-full bg-beige-200 flex items-center justify-center" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B09880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+          </div>
+
+          <dl class="space-y-3 text-sm">
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-beige-500 mb-0.5">Días</dt>
+              <dd class="text-brand-dark font-medium">Lunes, martes, jueves y viernes</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-beige-500 mb-0.5">Horario</dt>
+              <dd class="text-brand-dark font-medium">9:00 a 18:00 hs</dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- Tarjeta 2: Pocitos -->
+        <article
+          class="bg-beige-100 rounded-2xl p-8 border border-beige-200 hover:border-beige-300 hover:shadow-md transition-all duration-200"
+          aria-label="Sede Barrio Pocitos"
+        >
+          <div class="flex items-start justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block text-xs font-bold tracking-widest uppercase text-beige-500 mb-2">
+                Segunda Sede
+              </span>
+              <h3 class="text-xl font-bold text-brand-dark leading-tight">
+                Barrio Pocitos
+              </h3>
+            </div>
+            <div class="shrink-0 w-10 h-10 rounded-full bg-beige-200 flex items-center justify-center" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B09880" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+          </div>
+
+          <dl class="space-y-3 text-sm">
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-beige-500 mb-0.5">Días</dt>
+              <dd class="text-brand-dark font-medium">Miércoles</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-wider text-beige-500 mb-0.5">Horario</dt>
+              <dd class="text-brand-dark font-medium">16:00 a 21:00 hs</dd>
+            </div>
+          </dl>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== AGENDA ONLINE ===================== -->
+    <section
+      id="agenda"
+      class="bg-beige-100 border-y border-beige-200 py-16 md:py-24 px-6"
+      aria-labelledby="agenda-title"
+    >
+      <div class="max-w-lg mx-auto">
+        <div class="text-center mb-10">
+          <span class="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-beige-500 mb-3">
+            Reservá tu lugar
+          </span>
+          <h2 id="agenda-title" class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-3">
+            Solicitá tu turno online
+          </h2>
+          <p class="text-brand-light text-sm leading-relaxed">
+            Completá el formulario y nos pondremos en contacto contigo para confirmar el horario.
+          </p>
+        </div>
+
+        <!-- Formulario -->
+        <form
+          class="bg-white rounded-2xl p-8 shadow-sm border border-beige-200 space-y-5"
+          aria-label="Formulario de solicitud de turno"
+          novalidate
+        >
+          <!-- Nombre completo -->
+          <div>
+            <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-brand-soft mb-1.5">
+              Nombre completo <span class="text-red-400" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              autocomplete="name"
+              required
+              placeholder="Ej. Juan Pérez"
+              class="w-full px-4 py-3 rounded-xl border border-beige-300 text-sm text-brand-dark placeholder-brand-light bg-brand-bg focus:outline-none focus:border-beige-400 focus:ring-2 focus:ring-beige-200 transition-colors duration-200"
+              aria-required="true"
+            />
+          </div>
+
+          <!-- Teléfono -->
+          <div>
+            <label for="telefono" class="block text-xs font-semibold uppercase tracking-wider text-brand-soft mb-1.5">
+              Teléfono <span class="text-red-400" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              autocomplete="tel"
+              required
+              placeholder="Ej. 098 000 000"
+              class="w-full px-4 py-3 rounded-xl border border-beige-300 text-sm text-brand-dark placeholder-brand-light bg-brand-bg focus:outline-none focus:border-beige-400 focus:ring-2 focus:ring-beige-200 transition-colors duration-200"
+              aria-required="true"
+            />
+          </div>
+
+          <!-- Sede de preferencia -->
+          <div>
+            <label for="sede" class="block text-xs font-semibold uppercase tracking-wider text-brand-soft mb-1.5">
+              Sede de preferencia <span class="text-red-400" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="sede"
+              name="sede"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-beige-300 text-sm text-brand-dark bg-brand-bg focus:outline-none focus:border-beige-400 focus:ring-2 focus:ring-beige-200 transition-colors duration-200 appearance-none cursor-pointer"
+              aria-required="true"
+            >
+              <option value="" disabled selected>Seleccioná una sede</option>
+              <option value="lezica">Barrio Lezica</option>
+              <option value="pocitos">Barrio Pocitos</option>
+            </select>
+          </div>
+
+          <!-- Motivo de consulta -->
+          <div>
+            <label for="motivo" class="block text-xs font-semibold uppercase tracking-wider text-brand-soft mb-1.5">
+              Motivo de consulta <span class="text-red-400" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="motivo"
+              name="motivo"
+              required
+              class="w-full px-4 py-3 rounded-xl border border-beige-300 text-sm text-brand-dark bg-brand-bg focus:outline-none focus:border-beige-400 focus:ring-2 focus:ring-beige-200 transition-colors duration-200 appearance-none cursor-pointer"
+              aria-required="true"
+            >
+              <option value="" disabled selected>Seleccioná un motivo</option>
+              <option value="fisioterapia">Fisioterapia</option>
+              <option value="rehabilitacion">Rehabilitación deportiva</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="w-full py-4 rounded-xl bg-brand-dark text-white text-sm font-semibold tracking-wide hover:bg-brand-soft active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand-dark focus:ring-offset-2 mt-2"
+            aria-label="Enviar solicitud de turno"
+          >
+            Solicitar Turno
+          </button>
+
+          <p class="text-center text-xs text-brand-light pt-1">
+            Nos contactaremos en menos de 24 horas hábiles.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER / CTA CONTACTO ===================== -->
+  <footer
+    id="contacto"
+    class="bg-brand-dark text-white py-16 md:py-20 px-6"
+    role="contentinfo"
+    aria-labelledby="footer-title"
+  >
+    <div class="max-w-xl mx-auto text-center">
+      <h2 id="footer-title" class="text-3xl md:text-4xl font-extrabold mb-4">
+        ¿Dudas o consultas rápidas?
+      </h2>
+      <p class="text-gray-400 text-sm leading-relaxed mb-8">
+        También agendamos turnos por mensaje directo o por WhatsApp.
+      </p>
+
+      <!-- Número destacado -->
+      <p class="text-2xl font-bold tracking-widest text-beige-300 mb-8" aria-label="Número de contacto: 098 354 924">
+        098 354 924
+      </p>
+
+      <!-- Botones de contacto -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <!-- WhatsApp -->
+        <a
+          href="https://wa.me/59898354924?text=Hola,%20quiero%20consultar%20para%20agendar%20un%20turno."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-green-500 hover:bg-green-400 text-white text-base font-bold tracking-wide transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2 focus:ring-offset-brand-dark shadow-lg"
+          aria-label="Contactar a Murúa por WhatsApp (abre en nueva pestaña)"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Escribinos por WhatsApp
+        </a>
+
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/muruafisioterapia?igsh=cjFlZ3Z4Z2p2MW44"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white text-base font-bold tracking-wide transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/40 focus:ring-offset-2 focus:ring-offset-brand-dark shadow-lg border border-white/20"
+          aria-label="Seguir a Murúa en Instagram (abre en nueva pestaña)"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          @muruafisioterapia
+        </a>
+      </div>
+
+      <!-- Separador y créditos -->
+      <div class="mt-16 pt-8 border-t border-gray-700 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <span>© 2026 Murúa · Fisioterapia & Rehabilitación Deportiva</span>
+        <span class="font-medium tracking-widest uppercase text-gray-600">Montevideo, Uruguay</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JS: Menú mobile ===================== -->
+  <script>
+    const menuBtn  = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Cerrar menú al hacer click en un enlace interno
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+</body>
+</html>
